@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String    @id @default(cuid())
+  name      String
+  joinCode  String    @unique
+  createdAt DateTime  @default(now())
+  users     User[]
+  projects  Project[]
+}
+
+model User {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  email          String       @unique
+  passwordHash   String
+  role           String       @default("member")
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+}
+
+model Project {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  gstRate        Float        @default(0.18)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  items          BoqItem[]
+  vendors        Vendor[]
+
+  @@index([organizationId])
+}
+
+model BoqItem {
+  id            String      @id @default(cuid())
+  projectId     String
+  project       Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  itemCode      String
+  description   String
+  quantity      Float
+  unitOfMeasure String
+  estimatedRate Float?
+  sortOrder     Int         @default(0)
+  lines         QuoteLine[]
+
+  @@index([projectId])
+}
+
+model Vendor {
+  id         String      @id @default(cuid())
+  projectId  String
+  project    Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name       String
+  fileName   String
+  mimeType   String
+  storedPath String
+  createdAt  DateTime    @default(now())
+  lines      QuoteLine[]
+
+  @@index([projectId])
+}
+
+model QuoteLine {
+  id                    String   @id @default(cuid())
+  vendorId              String
+  vendor                Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  boqItemId             String?
+  boqItem               BoqItem? @relation(fields: [boqItemId], references: [id], onDelete: SetNull)
+  vendorItemDescription String
+  vendorItemCode        String?
+  quotedQuantity        Float?
+  quotedUnit            String?
+  unitRate              Float?
+  totalPrice            Float?
+  taxStatus             String
+  confidence            Float    @default(0.5)
+  snippet               String   @default("")
+  page                  Int?
+  bboxX                 Float?
+  bboxY                 Float?
+  bboxW                 Float?
+  bboxH                 Float?
+  normalizedQuantity    Float?
+  normalizedUnitRate    Float?
+  normalizedTotal       Float?
+  flags                 String[]
+  reviewed              Boolean  @default(false)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([vendorId])
+  @@index([boqItemId])
+}

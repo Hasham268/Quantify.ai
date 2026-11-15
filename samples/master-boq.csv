@@ -1,0 +1,16 @@
+item_code,description,quantity,unit_of_measure,estimated_rate_pkr
+CIV-01,"Excavation in ordinary soil for foundation trenches up to 5ft depth",12000,cft,32
+CIV-02,"PCC 1:4:8 lean concrete bed using crushed Sargodha stone aggregate",1800,cft,340
+CIV-03,"RCC 1:2:4 structural concrete for columns and beams (3000 PSI)",4500,cft,610
+CIV-04,"Deformed Grade 60 steel reinforcement bars (Amreli/Mughal) cut and bend",28,tons,258000
+CIV-05,"First-class burnt clay brick masonry in 1:5 cement-sand mortar (9-inch wall)",6500,cft,385
+CIV-06,"Ordinary Portland Cement (Maple Leaf / Bestway) 50kg bags",1400,bags,1460
+CIV-07,"Coarse Lawrencepur sand for structural concrete and plaster",5000,cft,135
+CIV-08,"Internal wall cement plaster 1:4 ratio 1/2-inch thick finished smooth",24000,sft,55
+CIV-09,"Bitumen damp-proof course (DPC) 1.5-inch thick with polythene sheet",1600,sft,115
+MEP-01,"uPVC 4-inch heavy-duty soil and waste drainage pipe (Popular/Turkplast)",850,rft,320
+MEP-02,"PPRC 32mm PN-20 hot/cold water supply piping concealed in wall",1200,rft,195
+MEP-03,"PVC 1-inch heavy-gauge electrical conduit concealed in slab",3500,rft,68
+MEP-04,"Single-core 7/.029 copper electrical cable (Pakistan Cables) 90m coil",45,coils,18500
+FIN-01,"Porcelain matte floor tiles 24x24 inch (Shabbir/Master) laid in bond",8500,sft,340
+FIN-02,"2mm anodized aluminum sliding window frame with 6mm tempered clear glass",1450,sft,1450
